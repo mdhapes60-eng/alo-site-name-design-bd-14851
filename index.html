@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Name Design BD</title>
+<meta name="description" content="Generate creative name design variations.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{--primary:#0066cc;--bg:#f9f9f9;--text:#333;--accent:#ff4081;}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;}
+header{background:#fff;padding:1rem;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,0.1);}
+h1{margin:0;font-size:1.5rem;}
+main{padding:1rem;}
+#searchForm{display:flex;flex-direction:column;gap:0.5rem;max-width:400px;margin:0 auto;}
+#searchForm label{font-weight:bold;}
+#nameInput{padding:0.5rem;font-size:1rem;border:1px solid #ccc;border-radius:4px;}
+#searchForm button{padding:0.5rem;font-size:1rem;background:var(--primary);color:#fff;border:none;border-radius:4px;cursor:pointer;}
+#searchForm button:hover{background:#005bb5;}
+#results{list-style:none;padding:0;margin-top:1rem;display:grid;grid-template-columns:1fr;gap:0.5rem;}
+#results li{display:flex;justify-content:space-between;align-items:center;padding:0.5rem;background:#fff;border:1px solid #ddd;border-radius:4px;}
+.copyBtn{padding:0.3rem 0.6rem;font-size:0.9rem;background:var(--primary);color:#fff;border:none;border-radius:4px;cursor:pointer;}
+.copyBtn:hover{background:#005bb5;}
+.copyBtn:focus{outline:2px solid #005bb5;}
+@media (min-width:600px){#results{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));}}
+.error{color:red;font-size:0.9rem;text-align:center;}
+</style>
+</head>
+<body>
+<header>
+<h1>Name Design BD</h1>
+</header>
+<main>
+<section id="search-section">
+<form id="searchForm" novalidate>
+<label for="nameInput">Enter a name:</label>
+<input type="text" id="nameInput" name="name" required>
+<button type="submit">Generate</button>
+</form>
+</section>
+<section id="results-section">
+<ul id="results"></ul>
+</section>
+</main>
+<footer style="text-align:center;padding:1rem;font-size:0.8rem;color:#777;">
+&copy; 2026 Name Design BD
+</footer>
+<noscript>JavaScript is required for this page.</noscript>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+const form = document.getElementById('searchForm');
+const input = document.getElementById('nameInput');
+const results = document.getElementById('results');
+const errorMsg = document.createElement('p');
+errorMsg.className = 'error';
+form.addEventListener('submit', function(e) {
+e.preventDefault();
+const name = input.value.trim();
+if (!name) {
+errorMsg.textContent = 'Please enter a name.';
+if (!document.querySelector('.error')) {
+form.appendChild(errorMsg);
+}
+return;
+}
+if (document.querySelector('.error')) {
+form.removeChild(errorMsg);
+}
+results.innerHTML = '';
+const variations = generate
